@@ -1,0 +1,4 @@
+global=1
+com.ea.gp.fifamobile|1|SM8850|Snapdragon 8 Elite Gen 5|Qualcomm|canoe|qcom|Adreno (TM) 840|Qualcomm|5143|Adreno (TM) 840|sd8e5|adreno840|FC Mobile|||||||
+com.mobile.legends|1||||||||||||Mobile Legends: Bang Bang||INFINIX|Infinix X6891||gt50p||
+com.dts.freefireth|1||||||||||||Free Fire|infinix|INFINIX|X6891|X6891|custom||

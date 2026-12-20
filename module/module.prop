@@ -1,0 +1,6 @@
+id=kaa_spoofer
+name=Spoofer by Kaa
+version=v9
+versionCode=9
+author=Kaa
+description=Per-app CPU/GPU identity spoof (Zygisk + WebUI). Buka WebUI dari KernelSU Manager.

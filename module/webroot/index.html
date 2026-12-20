@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spoofer by Kaa</title>
+<style>
+:root{--bg:#090b11;--card:#131722;--card2:#1b2030;--line:#262d40;--tx:#eef1f8;--mut:#8d95aa;--acc:#ffa66a;--acc2:#a78bfa;--ok:#7ee0b0;--bad:#ff7b7b;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(900px 420px at 85% -80px,#2a1c14 0,transparent 70%),var(--bg);color:var(--tx);font:15px/1.5 system-ui,Roboto,sans-serif;padding:18px 18px 150px;max-width:640px;margin-inline:auto}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+code{font:12px ui-monospace,monospace;color:var(--mut);word-break:break-all}
+.top{display:flex;align-items:center;gap:12px}
+.top>div:nth-child(2){flex:1;line-height:1.25}.top small{color:var(--mut);display:block;font-size:12px;letter-spacing:.5px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#3a2619,#1d1822);display:grid;place-items:center;border:1px solid #3b2c25}
+.ib{width:42px;height:42px;border-radius:13px;background:var(--card);border:1px solid var(--line);font-size:18px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:4px;margin:22px 0 14px}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--acc);margin:0 0 10px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+h1{font-size:42px;line-height:1.02;letter-spacing:-1.5px;margin:0 0 12px;font-weight:800}
+h1 span{background:linear-gradient(100deg,#ffd9bc,#ff8a50 55%,#c4a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:0;font-size:14px}
+.art{width:100%;height:auto;overflow:visible}
+.tr path{stroke-dasharray:5 9;animation:flow 1.8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.core{animation:pulse 2.4s ease-in-out infinite}.core:nth-child(2){animation-delay:.4s}.core:nth-child(3){animation-delay:.8s}.core:nth-child(4){animation-delay:1.2s}
+@keyframes pulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.tr path,.core{animation:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.master{display:flex;align-items:center;gap:14px;padding:16px;margin:6px 0 20px}
+.master .pw{width:44px;height:44px;border-radius:50%;background:#2a1d17;display:grid;place-items:center;color:var(--acc);font-size:20px}
+.master div{flex:1}.master b{display:block}.master small{color:var(--mut)}
+.sw{position:relative;width:54px;height:32px;flex:none}.sw input{display:none}
+.sw i{position:absolute;inset:0;border-radius:99px;background:#2b3245;transition:.2s}
+.sw i:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#aab2c6;transition:.2s}
+.sw input:checked+i{background:linear-gradient(90deg,#ffb783,#ff9457)}.sw input:checked+i:after{left:26px;background:#3a2519}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs button{padding:10px 0;color:var(--mut);font-weight:600;position:relative}
+.tabs button.on{color:var(--acc)}.tabs button.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:var(--acc)}
+.tabs em{font-style:normal;background:var(--card2);color:var(--tx);border-radius:8px;padding:1px 8px;margin-left:6px;font-size:13px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.sec h2{margin:0;font-size:20px}.sec p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.btn{padding:11px 18px;border-radius:15px;background:var(--card2);border:1px solid var(--line);font-weight:700}
+.btn.pri{background:linear-gradient(90deg,#ffb783,#ff9457);color:#2a170c;border:0}
+.btn.bad{color:var(--bad)}
+.game{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:12px}
+.av{width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;font-weight:800;background:hsl(var(--h) 35% 22%);color:hsl(var(--h) 80% 78%)}
+.gi{flex:1;min-width:0}.gi b{display:block}.gi div{font-size:13px;margin-top:2px}.mut{color:var(--mut)}
+.t{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.8px;margin-right:6px}.t.cpu{color:var(--acc)}.t.gpu{color:var(--acc2)}
+.empty{border:1.5px dashed var(--line);border-radius:22px;padding:34px 20px;text-align:center}
+.empty h3{margin:10px 0 4px;font-size:20px}.empty p{color:var(--mut);margin:0 0 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:9px 14px;border-radius:99px;background:var(--card2);border:1px solid var(--line);font-size:13px;font-weight:600}
+.seg{display:flex;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:14px}
+.seg button{flex:1;padding:11px;border-radius:13px;color:var(--mut);font-weight:700}.seg button.on{background:#2b2e44;color:var(--tx)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc{padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.pc em{display:inline-block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.8px;padding:3px 9px;border-radius:8px;background:#2a1d17;color:var(--acc)}
+.pc.g em{background:#25203f;color:var(--acc2)}
+.pc b{display:block;margin:10px 0 4px;font-size:16px;line-height:1.25}.pc small{color:var(--mut);font-size:12px}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.st .card{padding:16px}
+.st small{color:var(--mut);letter-spacing:.6px;font-size:11px;text-transform:uppercase}.st b{display:block;margin:6px 0 2px}
+.ok{color:var(--ok)}.no{color:var(--bad)}
+pre{background:#0c0f17;border:1px solid var(--line);border-radius:14px;padding:12px;font:11.5px/1.5 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all;max-height:260px;overflow:auto;color:#b9c2d8}
+.note{display:flex;gap:10px;padding:14px;margin-top:6px;color:var(--mut);font-size:13px}
+.foot{display:flex;justify-content:space-between;color:#5d657b;font-size:12px;margin-top:26px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:#161b29;border-top:1px solid var(--line);z-index:5}
+.bar>div{max-width:640px;margin:auto}.bar p{margin:0 0 10px;display:flex;align-items:center;gap:10px}.bar p i{width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.bar p span{color:var(--mut);font-size:13px}.bar .r{display:flex;gap:10px;justify-content:flex-end}
+.sheet{position:fixed;inset:0;background:#000a;z-index:10;display:flex;align-items:flex-end}
+.sheet>div{width:100%;max-width:640px;margin:auto;background:#151a27;border:1px solid var(--line);border-radius:28px 28px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.sheet h3{margin:0;font-size:24px}.sheet .lbl{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--acc)}
+.sheet .x{float:right;width:42px;height:42px;border-radius:13px;background:var(--card2);font-size:18px}
+select,input[type=text]{width:100%;padding:15px;border-radius:16px;background:var(--card2);border:1px solid var(--line);color:var(--tx);font:inherit;margin:8px 0 4px}
+input[type=text]:focus,select:focus{outline:0;border-color:var(--acc)}
+.fl{display:flex;align-items:center;gap:10px;margin:14px 0 6px;font-weight:700}
+.hint{font-size:12.5px;color:var(--mut);margin:0 0 8px}
+.apps{max-height:36vh;overflow:auto;margin:10px 0}.app{display:flex;align-items:center;gap:12px;padding:10px 4px;width:100%;text-align:left}
+.app .av{width:42px;height:42px;font-size:14px}
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#2b3145;padding:12px 18px;border-radius:14px;opacity:0;transition:.25s;z-index:20;max-width:90%;text-align:center;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+</style></head><body>
+
+<header class="top">
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffa66a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M13 8l-3 4h4l-3 4"/></svg></div>
+  <div><b>Kaa Spoofer</b><small>KernelSU · Zygisk</small></div>
+  <button class="ib" onclick="reload()" aria-label="Reload">⟳</button>
+</header>
+
+<section class="hero">
+  <div>
+    <p class="eyebrow"><i></i>PER-APP HARDWARE PROFILES</p>
+    <h1><span>Spoofer<br>by Kaa</span></h1>
+    <p class="sub">Pilih CPU & GPU yang dilihat tiap game saat menanyakan hardware kamu.</p>
+  </div>
+  <svg class="art" viewBox="0 0 230 210" aria-hidden="true">
+    <defs>
+      <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9457" stop-opacity=".38"/><stop offset="1" stop-color="#ff9457" stop-opacity="0"/></radialGradient>
+      <linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46301f"/><stop offset="1" stop-color="#1b1620"/></linearGradient>
+      <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3070"/><stop offset="1" stop-color="#171a2e"/></linearGradient>
+      <linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc08f"/><stop offset="1" stop-color="#ff8a50"/></linearGradient>
+      <path id="bl" d="M0-14Q8-7 0 0Q-8-7 0-14Z" fill="#b9a4ff"/>
+    </defs>
+    <circle cx="100" cy="92" r="98" fill="url(#gl)"/>
+    <g class="tr" fill="none" stroke="#ffa66a" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round">
+      <path d="M36 56H10V34"/><path d="M36 80H2"/><path d="M36 104H12V128"/>
+      <path d="M66 26V8H92"/><path d="M116 26V12"/><path d="M144 56H176V30H218"/><path d="M144 88H172V114"/>
+    </g>
+    <g fill="#ffa66a"><circle cx="10" cy="34" r="3"/><circle cx="2" cy="80" r="3"/><circle cx="12" cy="128" r="3"/><circle cx="92" cy="8" r="3"/><circle cx="116" cy="12" r="3"/><circle cx="218" cy="30" r="3"/></g>
+    <rect x="34" y="24" width="112" height="112" rx="24" fill="none" stroke="#ffa66a" stroke-opacity=".5" stroke-width="9" stroke-dasharray="3 7"/>
+    <rect x="40" y="30" width="100" height="100" rx="20" fill="url(#gc)" stroke="#6b4630" stroke-width="1.5"/>
+    <rect x="62" y="50" width="56" height="56" rx="10" fill="#0e1018" stroke="url(#ga)" stroke-width="2"/>
+    <g fill="url(#ga)"><rect class="core" x="68" y="56" width="20" height="20" rx="4"/><rect class="core" x="92" y="56" width="20" height="20" rx="4"/><rect class="core" x="68" y="80" width="20" height="20" rx="4"/><rect class="core" x="92" y="80" width="20" height="20" rx="4"/></g>
+    <text x="90" y="122" text-anchor="middle" font-size="9" font-weight="800" letter-spacing="2" fill="#ffa66a">CPU</text>
+    <g>
+      <rect x="98" y="116" width="124" height="68" rx="12" fill="url(#gg)" stroke="#6a58c8" stroke-width="1.5"/>
+      <rect x="108" y="181" width="80" height="5" rx="2" fill="url(#ga)"/>
+      <text x="108" y="130" font-size="9" font-weight="800" letter-spacing="2" fill="#b9a4ff">GPU</text>
+      <g transform="translate(138 156)"><circle r="19" fill="#0e1018" stroke="#6a58c8"/><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2.6s" repeatCount="indefinite"/><use href="#bl"/><use href="#bl" transform="rotate(120)"/><use href="#bl" transform="rotate(240)"/></g><circle r="3" fill="#ffa66a"/></g>
+      <g transform="translate(190 156)"><circle r="19" fill="#0e1018" stroke="#6a58c8"/><g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="3.2s" repeatCount="indefinite"/><use href="#bl"/><use href="#bl" transform="rotate(120)"/><use href="#bl" transform="rotate(240)"/></g><circle r="3" fill="#ffa66a"/></g>
+    </g>
+  </svg>
+</section>
+
+<div class="card master">
+  <div class="pw">●</div>
+  <div><b id="gt">Spoofing enabled</b><small>Berlaku untuk game yang kamu atur di bawah</small></div>
+  <label class="sw"><input type="checkbox" id="gsw" checked onchange="S.global=this.checked;mark()"><i></i></label>
+</div>
+
+<nav class="tabs" id="tabs"></nav>
+<main id="view"></main>
+
+<div class="card note"><span>ⓘ</span><span>Spoofing hanya mengubah identitas yang dilaporkan ke game. Tidak menambah performa atau fitur GPU. Perubahan berlaku saat game dibuka ulang.</span></div>
+<div class="foot"><span>Spoofer by Kaa · 1.0.0</span><span>per-app control</span></div>
+
+<div class="bar" id="bar" hidden><div>
+  <p><i></i><b>Perubahan belum disimpan</b></p>
+  <div class="r"><button class="btn" onclick="reload()">Buang</button><button class="btn" onclick="save(false)">Simpan</button><button class="btn pri" onclick="save(true)">Simpan &amp; stop app</button></div>
+</div></div>
+<div class="sheet" id="sheet" hidden onclick="if(event.target===this)closeSheet()"><div id="sbody"></div></div>
+<div id="toast"></div>
+
+<script>
+const DIR='/data/adb/kaaspoof',CONF=DIR+'/config.txt',hasKsu=typeof ksu!=='undefined';
+const CPUS=[
+['sd8e5','Snapdragon 8 Elite Gen 5','SM8850','Qualcomm','canoe','qcom','adreno840'],
+['sd8e','Snapdragon 8 Elite','SM8750','Qualcomm','sun','qcom','adreno830'],
+['sd8g3','Snapdragon 8 Gen 3','SM8650','Qualcomm','pineapple','qcom','adreno750'],
+['sd8g2','Snapdragon 8 Gen 2','SM8550','Qualcomm','kalama','qcom','adreno740'],
+['d9400p','Dimensity 9400+','MT6991','MediaTek','mt6991','mt6991','g925'],
+['d9400','Dimensity 9400','MT6989','MediaTek','mt6989','mt6989','g925'],
+['d9300','Dimensity 9300','MT6985','MediaTek','mt6985','mt6985','g720'],
+['d8350','Dimensity 8350','MT6897','MediaTek','mt6897','mt6897','g615'],
+['k9030','Kirin 9030 Pro','Kirin 9030 Pro','HiSilicon','kirin9030','kirin9030','m920']
+].map(([id,name,soc,vendor,plat,hw,gpu])=>({id,name,soc,vendor,plat,hw,gpu}));
+const GPUS=[
+['adreno840','Adreno 840','Adreno (TM) 840','Qualcomm','5143','Snapdragon 8 Elite Gen 5'],
+['adreno830','Adreno 830','Adreno (TM) 830','Qualcomm','5143','Snapdragon 8 Elite'],
+['adreno750','Adreno 750','Adreno (TM) 750','Qualcomm','5143','Snapdragon 8 Gen 3'],
+['adreno740','Adreno 740','Adreno (TM) 740','Qualcomm','5143','Snapdragon 8 Gen 2'],
+['g925','Immortalis-G925 MP12','Mali-G925-Immortalis MP12','ARM','13B5','Dimensity 9400 / 9400+'],
+['g720','Immortalis-G720 MP12','Mali-G720-Immortalis MP12','ARM','13B5','Dimensity 9300'],
+['g615','Mali-G615 MC6','Mali-G615 MC6','ARM','13B5','Dimensity 8350'],
+['m920','Maleoon 920','Maleoon 920','Huawei','19E5','Kirin 9030 Pro']
+].map(([id,name,glr,glv,vk,sub])=>({id,name,glr,glv,vk,vkn:glr,sub}));
+const CPU=Object.fromEntries(CPUS.map(c=>[c.id,c])),GPU=Object.fromEntries(GPUS.map(g=>[g.id,g]));
+const DEVS=[
+['gt50p','Infinix GT 50 Pro','','INFINIX','Infinix X6891','','',''],
+['s25u','Samsung Galaxy S25 Ultra','samsung','samsung','SM-S938B','e3q'],
+['s24u','Samsung Galaxy S24 Ultra','samsung','samsung','SM-S928B','e3s'],
+['rog9','ASUS ROG Phone 9 Pro','asus','asus','ASUS_AI2501_D','AI2501'],
+['rm10','RedMagic 10 Pro','nubia','nubia','NX789J','NX789J']
+].map(([id,name,brand,manu,model,dev,product,board])=>({id,name,brand,manu,model,dev,product:product||'',board:board||''}));
+const DEV=Object.fromEntries(DEVS.map(d=>[d.id,d]));
+const cl=v=>String(v||'').replace(/[|\n\r]/g,' ').trim();
+function devOf(g){if(g.dev==='custom')return{brand:cl(g.db),manu:cl(g.dm),model:cl(g.dmod),dev:cl(g.dd),product:cl(g.dp),board:cl(g.dbd)};const d=DEV[g.dev];return d?{brand:d.brand,manu:d.manu,model:d.model,dev:d.dev,product:d.product,board:d.board}:null}
+const hx=v=>String(v||'').replace(/^0x/i,'').replace(/[^0-9a-fA-F]/g,'').slice(0,8).toUpperCase();
+function cpuOf(g){if(g.cpu==='custom'){const s=cl(g.cs);if(!s)return null;return{soc:s,name:cl(g.cn)||s,vendor:cl(g.cv),plat:cl(g.cp)||s.toLowerCase(),hw:cl(g.ch)||s.toLowerCase()}}return CPU[g.cpu]||null}
+function gpuOf(g){if(g.gpu==='custom'){const r=cl(g.gr);if(!r)return null;return{glr:r,glv:cl(g.gv),vk:hx(g.gk),vkn:cl(g.gn)||r,name:r,sub:cl(g.gv)||'Custom'}}return GPU[g.gpu]||null}
+const PRESETS=[['FC Mobile','com.ea.gp.fifamobile'],['Mobile Legends','com.mobile.legends']];
+const PKG=/^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$/;
+let S={global:true,games:{}},tab='games',dirty=false,apps=[],ed=null,pk='cpu';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hue=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
+const ini=s=>esc(s.replace(/[^A-Za-z0-9 ]/g,'').trim().slice(0,2).toUpperCase()||'?');
+function sh(cmd){return new Promise(r=>{if(!hasKsu)return r({e:-1,o:'',x:'ksu tidak tersedia'});const cb='_cb'+Math.random().toString(36).slice(2);window[cb]=(e,o,x)=>{delete window[cb];r({e,o:o||'',x:x||''})};try{ksu.exec(cmd,'{}',cb)}catch(err){r({e:-1,o:'',x:String(err)})}})}
+function toast(m){const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',2600)}
+function mark(){dirty=true;$('#bar').hidden=false;head()}
+function head(){$('#gt').textContent=S.global?'Spoofing enabled':'Spoofing disabled';$('#gsw').checked=S.global;
+  $('#tabs').innerHTML=[['games','Games',Object.keys(S.games).length],['profiles','Profiles'],['status','Status']].map(([k,l,n])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')">${l}${n!=null?`<em>${n}</em>`:''}</button>`).join('')}
+function go(t){tab=t;head();draw()}
+function serialize(){let t='global='+(S.global?1:0)+'\n';for(const[p,g]of Object.entries(S.games)){const c=cpuOf(g),u=gpuOf(g);
+  t+=[p,g.en?1:0,c?c.soc:'',c?c.name:'',c?c.vendor:'',c?c.plat:'',c?c.hw:'',u?u.glr:'',u?u.glv:'',u?u.vk:'',u?u.vkn:'',g.cpu||'',g.gpu||'',(g.label||'').replace(/[|\n\r]/g,' '),...(()=>{const d=devOf(g);return d?[d.brand,d.manu,d.model,d.dev,g.dev,d.product,d.board]:['','','','','','','']})()].join('|')+'\n'}return t}
+function parse(txt){const s={global:true,games:{}};txt.split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith('global=')){s.global=l[7]==='1';return}
+  const f=l.split('|');if(f.length<11||!PKG.test(f[0]))return;s.games[f[0]]={en:f[1]==='1',cpu:(f[11]==='custom'||CPU[f[11]])?f[11]:'',gpu:(f[12]==='custom'||GPU[f[12]])?f[12]:'',cs:f[2]||'',cn:f[3]||'',cv:f[4]||'',cp:f[5]||'',ch:f[6]||'',gr:f[7]||'',gv:f[8]||'',gk:f[9]||'',gn:f[10]||'',label:f[13]||f[0],dev:(f[18]==='custom'||DEV[f[18]])?f[18]:'',db:f[14]||'',dm:f[15]||'',dmod:f[16]||'',dd:f[17]||'',dp:f[19]||'',dbd:f[20]||''}});return s}
+async function reload(){const r=await sh(`cat ${CONF} 2>/dev/null`);S=parse(r.o);dirty=false;$('#bar').hidden=true;head();draw()}
+async function save(stop){const b=btoa(unescape(encodeURIComponent(serialize())));
+  const r=await sh(`mkdir -p ${DIR} && echo '${b}' | base64 -d > ${CONF} && chmod 644 ${CONF}`);
+  if(r.e!==0)return toast('Gagal simpan: '+(r.x||r.e));
+  let n=0;if(stop)for(const p of Object.keys(S.games)){await sh('am force-stop '+p);n++;if(stop)await sh('pm disable-user --user 0 '+p+'; sleep 2; pm enable '+p)}
+  dirty=false;$('#bar').hidden=true;toast(stop?`Tersimpan. ${n} app dihentikan, buka ulang game.`:'Tersimpan. Berlaku saat game dibuka ulang.')}
+
+function draw(){const v=$('#view');if(tab==='games')v.innerHTML=vGames();else if(tab==='profiles')v.innerHTML=vProfiles();else vStatus()}
+function vGames(){const ks=Object.keys(S.games);
+  let h=`<div class="sec"><div><h2>Game kamu</h2><p>Profil CPU & GPU terpisah untuk tiap app.</p></div><button class="btn pri" onclick="openPicker()">＋ Tambah</button></div>`;
+  if(!ks.length)return h+`<div class="empty"><div style="font-size:40px">🎮</div><h3>Mulai dengan satu game</h3><p>Tambah app, pilih profilnya, lalu simpan.</p><div class="chips">${PRESETS.map(([l,p])=>`<button class="chip" onclick="addGame('${p}','${l}')">${l}</button>`).join('')}</div></div>`;
+  return h+ks.map(p=>{const g=S.games[p],c=cpuOf(g),u=gpuOf(g),l=g.label||p;
+    return `<div class="card game"><div class="av" style="--h:${hue(p)}">${ini(l)}</div><div class="gi"><b>${esc(l)}</b><code>${p}</code>
+    ${c?`<div><em class="t cpu">CPU</em>${esc(c.name)}</div>`:''}${u?`<div><em class="t gpu">GPU</em>${esc(u.name)} · ${esc(u.sub)}</div>`:''}${devOf(g)&&devOf(g).model?`<div><em class="t cpu">HP</em>${esc(devOf(g).manu+' '+devOf(g).model)}</div>`:''}${!c&&!u&&!(devOf(g)&&devOf(g).model)?'<div class="mut">Original hardware</div>':''}</div>
+    <label class="sw"><input type="checkbox" ${g.en?'checked':''} onchange="S.games['${p}'].en=this.checked;mark()"><i></i></label><button class="ib" onclick="edit('${p}')">✎</button></div>`}).join('')}
+function vProfiles(){return `<div class="sec"><div><h2>Profile library</h2><p>CPU dan GPU dipilih terpisah di tiap game.</p></div></div>
+  <div class="seg"><button class="${pk==='cpu'?'on':''}" onclick="pk='cpu';draw()">CPU profiles</button><button class="${pk==='gpu'?'on':''}" onclick="pk='gpu';draw()">GPU profiles</button></div>
+  <div class="grid">${pk==='cpu'?CPUS.map(c=>`<div class="pc"><em>CPU</em><b>${c.name} (${c.soc})</b><small>${c.vendor} · ${c.plat} · 8 cores</small></div>`).join(''):GPUS.map(g=>`<div class="pc g"><em>GPU</em><b>${g.name}</b><small>${g.glv} · Vulkan 0x${g.vk} · ${g.sub}</small></div>`).join('')}</div>`}
+async function vStatus(){const v=$('#view');v.innerHTML='<p class="mut">Memeriksa…</p>';
+  const [z,m,mod,dev]=await Promise.all([sh('[ -d /data/adb/modules/zygisksu ] && [ ! -f /data/adb/modules/zygisksu/disable ] && echo zn'),sh('ls /data/adb/modules'),sh('[ -f /data/adb/modules/kaa_spoofer/zygisk/arm64-v8a.so ] && echo ok'),sh('getprop ro.product.model; getprop ro.product.cpu.abi')]);
+  if(tab!=='status')return;const d=dev.o.trim().split('\n'),en=Object.values(S.games).filter(g=>g.en).length;
+  v.innerHTML=`<div class="sec"><div><h2>Module status</h2><p>Diagnostik konfigurasi dan instalasi.</p></div></div><div class="st">
+  <div class="card"><small>Root bridge</small><b class="${hasKsu?'ok':'no'}">${hasKsu?'KernelSU connected':'Tidak terhubung'}</b><span class="mut">${hasKsu?'Perintah WebUI tersedia':'Buka dari KernelSU Manager'}</span></div>
+  <div class="card"><small>Zygisk provider</small><b class="${z.o.trim()?'ok':'no'}">${z.o.trim()?'Zygisk Next enabled':'Tidak terdeteksi'}</b><span class="mut">${mod.o.trim()?'Module terpasang':'File module belum ada, reboot setelah install'}</span></div>
+  <div class="card"><small>Device</small><b>${esc(d[0]||'-')}</b><span class="mut">${esc(d[1]||'')}</span></div>
+  <div class="card"><small>Saved rules</small><b>${Object.keys(S.games).length} apps</b><span class="mut">${en} aktif · global ${S.global?'on':'off'}</span></div></div>
+  <div class="sec"><div><h2>Diagnostic log</h2><p>Pesan terbaru dari module.</p></div><button class="btn" onclick="loadLog()">Load log</button></div><pre id="log">Tekan Load log. Kalau setelah buka game tidak ada baris "rule loaded", berarti hook belum jalan di proses game itu.</pre>`}
+async function loadLog(){const r=await sh('(logcat -d -s KaaSpoof:I 2>/dev/null | tail -n 40; echo "--- companion ---"; tail -n 15 '+DIR+'/log.txt 2>/dev/null)');$('#log').textContent=r.o.trim()||r.x||'(kosong)'}
+
+function openSheet(h){$('#sbody').innerHTML=h;$('#sheet').hidden=false}
+function closeSheet(){$('#sheet').hidden=true;ed=null}
+async function openPicker(){openSheet(`<button class="x" onclick="closeSheet()">✕</button><div class="lbl">TAMBAH APLIKASI</div><h3>Pilih game</h3><p class="hint">Ketik untuk mencari, atau masukkan nama package.</p><input type="text" id="q" placeholder="Cari app atau package" oninput="listApps(this.value)"><div class="apps" id="apps"><p class="mut">Memuat…</p></div>
+  <b>Tambah lewat package</b><div style="display:flex;gap:8px"><input type="text" id="pp" placeholder="com.example.game" autocapitalize="none"><button class="btn" style="margin-top:8px" onclick="addPkg()">Add</button></div>`);
+  if(!apps.length){let l=[];try{let a=ksu.listPackages('user');a=typeof a==='string'?JSON.parse(a):a;let i=[];try{let t=ksu.getPackagesInfo(JSON.stringify(a));i=typeof t==='string'?JSON.parse(t):t}catch(e){}const m={};i.forEach(x=>m[x.packageName]=x.appLabel);l=a.map(p=>({p,l:m[p]||p}))}
+    catch(e){const r=await sh('pm list packages -3');l=r.o.split('\n').map(x=>x.replace('package:','').trim()).filter(Boolean).map(p=>({p,l:p}))}
+    apps=l.sort((a,b)=>a.l.localeCompare(b.l))}
+  listApps('')}
+function listApps(q){const el=$('#apps');if(!el)return;q=q.toLowerCase();const r=apps.filter(a=>a.l.toLowerCase().includes(q)||a.p.includes(q));
+  el.innerHTML=r.length?r.map(a=>`<button class="app" data-p="${a.p}" data-l="${esc(a.l)}" onclick="addGame(this.dataset.p,this.dataset.l)"><div class="av" style="--h:${hue(a.p)}">${ini(a.l)}</div><div><b>${esc(a.l)}</b><br><code>${a.p}</code></div></button>`).join(''):'<p class="mut">Tidak ada hasil.</p>'}
+function addPkg(){const p=$('#pp').value.trim();if(!PKG.test(p))return toast('Nama package tidak valid');addGame(p,p)}
+function addGame(p,l){if(!S.games[p]){S.games[p]={en:true,cpu:'',gpu:'',label:l,dev:''};mark()}edit(p)}
+function edit(p){ed={p,...S.games[p]};drawEd()}
+const fld=(k,ph)=>`<input type="text" placeholder="${ph}" value="${esc(ed[k]||'')}" oninput="ed.${k}=this.value" autocapitalize="none" autocorrect="off" spellcheck="false">`;
+function drawEd(){const c=cpuOf(ed),u=gpuOf(ed);
+  openSheet(`<button class="x" onclick="closeSheet()">✕</button><div class="lbl">GAME PROFILE</div><h3>${esc(ed.label||ed.p)}</h3><code>${ed.p}</code>
+  <div class="fl"><span style="flex:1">Aktifkan untuk game ini</span><label class="sw"><input type="checkbox" ${ed.en?'checked':''} onchange="ed.en=this.checked"><i></i></label></div>
+  <div class="fl"><em class="t cpu">CPU</em>Processor identity</div>
+  <select onchange="setCpu(this.value)"><option value="">Original hardware</option>${CPUS.map(x=>`<option value="${x.id}" ${x.id===ed.cpu?'selected':''}>${x.name} (${x.soc})</option>`).join('')}<option value="custom" ${ed.cpu==='custom'?'selected':''}>Custom…</option></select>
+  ${ed.cpu==='custom'?fld('cs','SoC model (contoh: SM8850)')+fld('cn','Nama CPU (contoh: Snapdragon 8 Elite Gen 5)')+fld('cv','Vendor (contoh: Qualcomm)')+fld('cp','Platform (kosong = ikut SoC)')+fld('ch','Hardware (kosong = ikut SoC)'):''}
+  <p class="hint">${ed.cpu==='custom'?'Isi minimal SoC model. Kosong = CPU tidak dispoof. Tulis vendor persis "Qualcomm" untuk chip Snapdragon.':c?`${esc(c.vendor)} · ${esc(c.soc)} · 8 cores`:'Pakai identitas CPU asli.'}</p>
+  <div class="fl"><em class="t gpu">GPU</em>Graphics identity</div>
+  <select onchange="setGpu(this.value)"><option value="">Original hardware</option>${GPUS.map(x=>`<option value="${x.id}" ${x.id===ed.gpu?'selected':''}>${x.name} · ${x.sub}</option>`).join('')}<option value="custom" ${ed.gpu==='custom'?'selected':''}>Custom…</option></select>
+  ${ed.gpu==='custom'?fld('gr','GL renderer (contoh: Adreno (TM) 840)')+fld('gv','GL vendor (contoh: Qualcomm)')+fld('gk','Vulkan vendor ID hex (contoh: 5143)')+fld('gn','Nama Vulkan (kosong = sama dgn renderer)'):''}
+  <p class="hint">${ed.gpu==='custom'?'Isi minimal GL renderer. Kosong = GPU tidak dispoof. Vulkan ID ditulis hex tanpa 0x.':u?`${esc(u.glv)} · ${esc(u.glr)} · Vulkan vendor 0x${esc(u.vk)}`:'Pakai identitas GPU asli.'}</p>
+  <div class="fl"><em class="t cpu">HP</em>Device model</div>
+  <select onchange="ed.dev=this.value;drawEd()"><option value="">Original device</option>${DEVS.map(x=>`<option value="${x.id}" ${x.id===ed.dev?'selected':''}>${x.name} (${x.model})</option>`).join('')}<option value="custom" ${ed.dev==='custom'?'selected':''}>Custom…</option></select>
+  ${ed.dev==='custom'?`<input type="text" placeholder="Brand (contoh: samsung)" value="${esc(ed.db||'')}" oninput="ed.db=this.value" autocapitalize="none"><input type="text" placeholder="Manufacturer (contoh: samsung)" value="${esc(ed.dm||'')}" oninput="ed.dm=this.value" autocapitalize="none"><input type="text" placeholder="Model (contoh: SM-S938B)" value="${esc(ed.dmod||'')}" oninput="ed.dmod=this.value" autocapitalize="none"><input type="text" placeholder="Device / codename (contoh: e3q)" value="${esc(ed.dd||'')}" oninput="ed.dd=this.value" autocapitalize="none"><input type="text" placeholder="Product / name (contoh: LI7-OP)" value="${esc(ed.dp||'')}" oninput="ed.dp=this.value" autocapitalize="none"><input type="text" placeholder="Board (contoh: TECNO-LI7)" value="${esc(ed.dbd||'')}" oninput="ed.dbd=this.value" autocapitalize="none">`:''}
+  <p class="hint">${ed.dev&&ed.dev!=='custom'?`${[DEV[ed.dev].manu,DEV[ed.dev].model,DEV[ed.dev].dev].filter(Boolean).join(' · ')}`:ed.dev==='custom'?'Isi sendiri brand, manufacturer, model, device.':'Pakai model HP asli.'}</p>
+  <p class="hint">Setelah Done, tekan Simpan lalu buka ulang game.</p>
+  <div style="display:flex;gap:10px;margin-top:8px"><button class="btn pri" onclick="doneEd()">Done</button><button class="btn bad" onclick="delEd()">Hapus</button></div>`)}
+function setCpu(v){const p=CPU[ed.cpu];if(v==='custom'){if(p){ed.cs=p.soc;ed.cn=p.name;ed.cv=p.vendor;ed.cp=p.plat;ed.ch=p.hw}}else if(v&&!ed.gpu)ed.gpu=CPU[v].gpu;ed.cpu=v;drawEd()}
+function setGpu(v){const p=GPU[ed.gpu];if(v==='custom'&&p){ed.gr=p.glr;ed.gv=p.glv;ed.gk=p.vk;ed.gn=p.vkn}ed.gpu=v;drawEd()}
+function doneEd(){const ed0=ed;S.games[ed.p]={en:ed.en,cpu:ed.cpu,gpu:ed.gpu,label:ed.label,dev:ed.dev||'',db:ed.db,dm:ed.dm,dmod:ed.dmod,dd:ed.dd,dp:ed.dp,dbd:ed.dbd,cs:ed.cs||'',cn:ed.cn||'',cv:ed.cv||'',cp:ed.cp||'',ch:ed.ch||'',gr:ed.gr||'',gv:ed.gv||'',gk:ed.gk||'',gn:ed.gn||''};mark();closeSheet();head();draw();if(ed0.cpu==='custom'&&!cl(ed0.cs))toast('SoC model kosong, CPU tidak dispoof');else if(ed0.gpu==='custom'&&!cl(ed0.gr))toast('GL renderer kosong, GPU tidak dispoof')}
+function delEd(){delete S.games[ed.p];mark();closeSheet();head();draw()}
+head();reload();
+</script></body></html>

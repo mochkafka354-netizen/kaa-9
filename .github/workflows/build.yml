@@ -1,0 +1,25 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ambil zygisk.hpp
+        run: curl -fsSL https://raw.githubusercontent.com/topjohnwu/zygisk-module-sample/master/module/jni/zygisk.hpp -o src/zygisk.hpp
+      - name: Compile (NDK, libc++ statis)
+        run: |
+          NDK=${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}
+          CXX=$(ls $NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang++)
+          $CXX -std=c++17 -O2 -fPIC -shared -fvisibility=hidden -static-libstdc++ \
+            -Isrc src/main.cpp -o module/zygisk/arm64-v8a.so -llog -ldl
+          readelf -d module/zygisk/arm64-v8a.so | grep NEEDED
+          ! readelf -d module/zygisk/arm64-v8a.so | grep -q "libc++_shared"
+      - name: Zip
+        run: cd module && zip -r9 ../KaaSpoofer-v9.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KaaSpoofer-v9
+          path: KaaSpoofer-v9.zip
