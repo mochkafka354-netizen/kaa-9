@@ -22,6 +22,9 @@
 #include <android/log.h>
 #include "zygisk.hpp"
 
+// 0 = jangan sentuh GOT libdl/loader (diduga bikin Zygisk Next crash)
+#define KAA_LOADER_HOOKS 0
+
 #define TAG "KaaSpoof"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, TAG, __VA_ARGS__)
 
@@ -615,10 +618,12 @@ static const HookDef g_defs[] = {
     {"__open_2", (void *) my_open_2, (void **) &orig_open_2},
     {"__openat_2", (void *) my_openat_2, (void **) &orig_openat_2},
     {"fopen", (void *) my_fopen, (void **) &orig_fopen},
+#if KAA_LOADER_HOOKS
     {"__loader_dlsym", (void *) my_loader_dlsym, (void **) &orig_loader_dlsym},
     {"__loader_dlvsym", (void *) my_loader_dlvsym, (void **) &orig_loader_dlvsym},
     {"__loader_dlopen", (void *) my_loader_dlopen, (void **) &orig_loader_dlopen},
     {"__loader_android_dlopen_ext", (void *) my_loader_dlopen_ext, (void **) &orig_loader_dlopen_ext},
+#endif
 };
 
 static pthread_mutex_t g_scan_mu = PTHREAD_MUTEX_INITIALIZER;
@@ -698,7 +703,15 @@ static int phdr_cb(dl_phdr_info *info, size_t, void *arg) {
     if (!ctx->immediate && !g_pending.count(bias)) { g_pending.insert(bias); return 0; }
     g_pending.erase(bias);
     g_done.insert(bias);
-    if (info->dlpi_name && strstr(info->dlpi_name, "linker")) return 0;
+    if (info->dlpi_name) {
+        const char *nm = info->dlpi_name;
+        if (strstr(nm, "linker") || strstr(nm, "zygisk") || strstr(nm, "/data/adb/") ||
+            strstr(nm, "memfd:") || strstr(nm, "app_process") || strstr(nm, "libdl.so")) {
+            if (strstr(nm, "zygisk") || strstr(nm, "/data/adb/") || strstr(nm, "memfd:"))
+                log_once("SKIP", nm, "dilewati");
+            return 0;
+        }
+    }
     if (in_seg(info, (uintptr_t) &phdr_cb, 1)) return 0;  // jangan sentuh library modul sendiri
     ctx->libs++;
 
@@ -749,7 +762,11 @@ static void scan_libs(bool immediate) {
 
 // Thread yang ngecek ulang tiap 0,3 detik selama 3 menit pertama.
 static void *poller(void *) {
-    for (int i = 0; i < 600; i++) {
+    for (int i = 0; i < 100; i++) {   // 5 detik pertama: tiap 50 ms
+        usleep(50000);
+        scan_libs(g_want_now.exchange(false));
+    }
+    for (int i = 0; i < 600; i++) {   // lalu tiap 0,3 detik
         usleep(300000);
         scan_libs(g_want_now.exchange(false));
     }
