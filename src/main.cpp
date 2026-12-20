@@ -352,14 +352,17 @@ static void companion_handler(int fd) {
     std::string result, line;
     std::ifstream f(CONFIG_PATH);
     bool global_on = true;
+    int stage = 3;  // 0..3, buat cari penyebab crash (baris "stage=N" di config.txt)
     while (std::getline(f, line)) {
         if (!line.empty() && line.back() == '\r') line.pop_back();
         if (line.empty() || line[0] == '#') continue;
         if (line.compare(0, 7, "global=") == 0) { global_on = line.size() > 7 && line[7] == '1'; continue; }
+        if (line.compare(0, 6, "stage=") == 0) { stage = atoi(line.c_str() + 6); continue; }
         auto p = split(line, '|');
-        if (p.size() >= 11 && p[0] == pkg && p[1] == "1") { result = line; break; }
+        if (result.empty() && p.size() >= 11 && p[0] == pkg && p[1] == "1") result = line;
     }
     if (!global_on) result.clear();
+    if (!result.empty()) result += std::string("\x01") + std::to_string(stage);
     send_str(fd, result);
 }
 
@@ -773,11 +776,12 @@ static void *poller(void *) {
     return nullptr;
 }
 
-static int install_hooks() {
+static int install_hooks(bool with_poller) {
     long ps = sysconf(_SC_PAGESIZE);
     if (ps > 0) g_pagesz = (size_t) ps;
     g_hooks_on = true;
     scan_libs(true);
+    if (!with_poller) { LOGI("stage 2: tanpa poller"); return (int) g_done.size(); }
     pthread_attr_t at;
     pthread_attr_init(&at);
     pthread_attr_setdetachstate(&at, PTHREAD_CREATE_DETACHED);
@@ -808,6 +812,8 @@ public:
         bool ok = send_str(fd, pkg) && recv_str(fd, line);
         close(fd);
         if (!ok || line.empty()) { unload(); return; }
+        size_t sep = line.find('\x01');
+        if (sep != std::string::npos) { stage = atoi(line.c_str() + sep + 1); line.resize(sep); }
         fields = convert_config(split(line, '|'));
         if (args->app_data_dir) {
             const char *d = env->GetStringUTFChars(args->app_data_dir, nullptr);
@@ -818,6 +824,8 @@ public:
 
     void postAppSpecialize(const zygisk::AppSpecializeArgs *) override {
         if (!active) return;
+        LOGI("stage=%d", stage);
+        if (stage <= 0) { LOGI("stage 0: post nggak ngapa-ngapain"); return; }
         jclass build = env->FindClass("android/os/Build");
         if (!build) { env->ExceptionClear(); return; }
         const char *names[] = {"MODEL", "BRAND", "MANUFACTURER", "DEVICE", "PRODUCT",
@@ -837,7 +845,8 @@ public:
         if (fields.size() > 11) g_gl_v = fields[11];
         if (fields.size() > 12 && !fields[12].empty()) g_vk_id = (uint32_t) strtoul(fields[12].c_str(), nullptr, 16);
         if (fields.size() > 13) g_vk_name = fields[13];
-        int n = install_hooks();
+        if (stage <= 1) { LOGI("stage 1: Build + file palsu saja, tanpa hook"); return; }
+        int n = install_hooks(stage >= 3);
         LOGI("spoof dipasang untuk %s, hook di %d lib, get=%d cb=%d gl=%d egl=%d vk=%d open=%d fopen=%d cpu=%d freq=%d gpu=%d",
              fields[0].c_str(), n, orig_prop_get != nullptr, orig_read_cb != nullptr,
              orig_glGetString != nullptr, orig_eglGetProcAddress != nullptr,
@@ -850,6 +859,7 @@ private:
     zygisk::Api *api = nullptr;
     JNIEnv *env = nullptr;
     bool active = false;
+    int stage = 3;
     std::vector<std::string> fields;
     std::string data_dir;
     void unload() { api->setOption(zygisk::Option::DLCLOSE_MODULE_LIBRARY); }
